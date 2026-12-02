@@ -1,0 +1,30 @@
+[project]
+name = "harbor-deepinfra"
+version = "0.1.0"
+description = "Run Harbor tasks on DeepInfra sandboxes"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "harbor>=0.27.0",
+    "httpx>=0.27.0",
+    "dockerfile-parse>=2.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "pytest-asyncio>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harbor_deepinfra"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
